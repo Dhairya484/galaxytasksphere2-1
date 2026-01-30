@@ -1,0 +1,44 @@
+body {
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: hsl(243, 95%, 55%);
+    font-family: Arial, sans-serif;
+}
+
+.box {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    width: 280px;
+}
+
+select, button {
+    width: 100%;
+    padding: 8px;
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+button {
+    cursor: pointer;
+}
+
+#result {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+#l1 {
+    display: flex;
+    /* left: auto; */
+}
+#inputTemp {
+    width: 94%;
+    padding: 8px;
+    margin: 8px 0;
+    font-size: 14px;
+}

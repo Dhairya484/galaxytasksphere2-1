@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Timer</title>
+  <link rel="stylesheet" href="timer.css">
+</head>
+<body>
+  <div class="timer-container">
+    <h1 id="timer">00:00:00</h1> <!-- default 0 minutes -->
+
+    <div class="inputs">
+      <input type="number" id="hours" placeholder="HH" min="0">
+      <input type="number" id="minutes" placeholder="MM" min="0" max="59">
+      <input type="number" id="seconds" placeholder="SS" min="0" max="59">
+    </div>
+
+    <div class="controls">
+      <button onclick="setTimer()">Set Timer</button>
+      <button onclick="startTimer()">Start</button>
+      <button onclick="pauseTimer()">Pause</button>
+      <button onclick="resetTimer()">Reset</button>
+    </div>
+
+    <p id="message"></p> <!-- message will appear here -->
+  </div>
+
+  <script src="timer.js"></script>
+</body>
+</html>

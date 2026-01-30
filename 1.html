@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <button onclick="beep()">Beep</button>
+
+    <script>
+        function beep() {
+            o = new AudioContext().createOscillator();
+            o.connect(o.context.destination);
+            o.start();
+            o.frequency.value = 10000;
+            setTimeout(() => o.stop(), 200);
+            // const a = new Audio('beep.mp3');
+            // a.volume = 0.2;
+            // a.play()
+        }
+    </script>
+
+</body>
+</html>

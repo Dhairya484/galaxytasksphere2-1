@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title id="pageTitle">Calculator</title>
+    <link rel="stylesheet" href="calc.css">
+</head>
+<body>
+    <div id="Calculator">
+
+        <h2 id="titleText">Calculator</h2>
+
+        <!-- Calculator Section -->
+        <div id="calcSection">
+            <input id="display">
+
+            <div id="keys">
+                <button onclick="clearDisplay()" class="alag">C</button>
+                <button onclick="clearDisplay()" class="alag">CE</button>
+                <button onclick="appendToDisplay('%')" class="alag">%</button>
+                <button onclick="appendToDisplay('/')" class="alag">/</button>
+
+                <button onclick="appendToDisplay('7')">7</button>
+                <button onclick="appendToDisplay('8')">8</button>
+                <button onclick="appendToDisplay('9')">9</button>
+                <button onclick="appendToDisplay('*')" class="alag">*</button>
+
+                <button onclick="appendToDisplay('4')">4</button>
+                <button onclick="appendToDisplay('5')">5</button>
+                <button onclick="appendToDisplay('6')">6</button>
+                <button onclick="appendToDisplay('+')" class="alag">+</button>
+
+                <button onclick="appendToDisplay('1')">1</button>
+                <button onclick="appendToDisplay('2')">2</button>
+                <button onclick="appendToDisplay('3')">3</button>
+                <button onclick="appendToDisplay('-')" class="alag">-</button>
+
+                <button onclick="appendToDisplay('.')">.</button>
+                <button onclick="appendToDisplay('0')">0</button>
+                <button onclick="appendToDisplay('00')">00</button>
+                <button onclick="calculate()" class="alag">=</button>
+            </div>
+        </div>
+
+        <!-- History Section -->
+        <div id="historySection">
+            <ul id="historyList"></ul>
+        </div>
+
+        <!-- Toggle Button -->
+        <button id="toggleBtn" onclick="toggleView()">History</button>
+    </div>
+
+    <script src="calc.js"></script>
+</body>
+</html>
