@@ -1,0 +1,842 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galaxy Password Generator</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #071b2e, #102d49, #071b2e);
+    color: white;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 680px;
+    margin: 25px auto;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+}
+
+h1 {
+    text-align: center;
+    color: #48e0c0;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #b6c9da;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.section {
+    margin-top: 23px;
+}
+
+.section h3 {
+    margin-bottom: 13px;
+    color: #55dfca;
+}
+
+.description {
+    color: #b6c9da;
+    font-size: 13px;
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+input[type="number"],
+input[type="text"] {
+    width: 100%;
+    padding: 13px;
+    border-radius: 9px;
+    border: 1px solid #49647b;
+    background: #10283e;
+    color: white;
+    font-size: 16px;
+    margin-top: 8px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #35d6b4;
+}
+
+.options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.option {
+    background: #17354c;
+    padding: 13px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    cursor: pointer;
+    line-height: 1.4;
+}
+
+input[type="checkbox"] {
+    accent-color: #35d6b4;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.specials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.char-btn {
+    min-width: 42px;
+    padding: 11px;
+    border: 1px solid #557087;
+    border-radius: 8px;
+    background: #17354c;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.char-btn.selected {
+    background: #27c7a5;
+    color: #06251f;
+    border-color: #27c7a5;
+    font-weight: bold;
+}
+
+.small-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.small-buttons button {
+    background: transparent;
+    color: #55dfca;
+    border: 1px solid #55dfca;
+    padding: 9px 13px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.main-btn {
+    width: 100%;
+    margin-top: 25px;
+    padding: 16px;
+    background: linear-gradient(90deg, #20c9a6, #36a9d6);
+    color: #06251f;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.output {
+    margin-top: 18px;
+    background: #071b2e;
+    border: 1px solid #36546b;
+    border-radius: 12px;
+    padding: 15px;
+}
+
+.output-title {
+    color: #b6c9da;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.password {
+    word-break: break-all;
+    font-size: 18px;
+    line-height: 1.7;
+    color: #65e9ce;
+}
+
+.strength {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #b6c9da;
+}
+
+.strength span {
+    font-weight: bold;
+}
+
+.copy-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    background: #25465e;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.message {
+    color: #ff9d9d;
+    font-size: 14px;
+    margin-top: 12px;
+    line-height: 1.5;
+}
+
+footer {
+    text-align: center;
+    color: #829bad;
+    margin-top: 25px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+button {
+    transition: 0.2s;
+    touch-action: manipulation;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+@media(max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 17px;
+        margin: 12px auto;
+    }
+
+    .options {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🔐 Galaxy Password Generator</h1>
+
+    <p class="subtitle">
+        Create customized, strong and random passwords.
+    </p>
+
+    <!-- PASSWORD LENGTH -->
+
+    <div class="section">
+        <h3>📏 Password Length</h3>
+
+        <label>
+            Enter password length:
+
+            <input
+                type="number"
+                id="length"
+                value="16"
+                min="1"
+                max="256"
+            >
+        </label>
+    </div>
+
+    <!-- PASSWORD SPECIFICATIONS -->
+
+    <div class="section">
+        <h3>⚙️ Password Specifications</h3>
+
+        <div class="options">
+
+            <label class="option">
+                <input type="checkbox" id="uppercase" checked>
+                Uppercase (A-Z)
+            </label>
+
+            <label class="option">
+                <input type="checkbox" id="lowercase" checked>
+                Lowercase (a-z)
+            </label>
+
+            <label class="option">
+                <input type="checkbox" id="numbers" checked>
+                Numbers (0-9)
+            </label>
+
+            <label class="option">
+                <input type="checkbox" id="special" checked>
+                Special Characters
+            </label>
+
+            <label class="option">
+                <input type="checkbox" id="exclude">
+                Exclude Similar (O, 0, l, 1)
+            </label>
+
+        </div>
+    </div>
+
+    <!-- SPECIAL CHARACTERS -->
+
+    <div class="section">
+
+        <h3>🔣 Select Special Characters</h3>
+
+        <p class="description">
+            Tap the characters you want to include in your password.
+            Green characters are selected.
+        </p>
+
+        <div class="specials" id="specialButtons"></div>
+
+        <div class="small-buttons">
+            <button type="button" onclick="selectAll()">
+                Select All
+            </button>
+
+            <button type="button" onclick="deselectAll()">
+                Deselect All
+            </button>
+        </div>
+
+    </div>
+
+    <!-- PERSONALIZED PASSWORD -->
+
+    <div class="section">
+
+        <h3>🎯 Personalized Password</h3>
+
+        <p class="description">
+            Enter a custom word or phrase to personalize your password.
+            Random characters will also be added.
+        </p>
+
+        <input
+            type="text"
+            id="personalInfo"
+            placeholder="Enter your custom information..."
+            maxlength="100"
+            autocomplete="off"
+        >
+
+        <label class="option" style="margin-top:12px">
+
+            <input
+                type="checkbox"
+                id="usePersonal"
+                checked
+            >
+
+            Use my personalized information
+
+        </label>
+
+    </div>
+
+    <!-- PASSWORD COUNT -->
+
+    <div class="section">
+
+        <h3>🔢 Number of Passwords</h3>
+
+        <input
+            type="number"
+            id="count"
+            value="1"
+            min="1"
+            max="20"
+        >
+
+    </div>
+
+    <!-- GENERATE BUTTON -->
+
+    <button
+        class="main-btn"
+        type="button"
+        onclick="generatePasswords()"
+    >
+        ✨ Generate Password
+    </button>
+
+    <div id="message" class="message"></div>
+
+    <!-- RESULTS -->
+
+    <div id="results"></div>
+
+    <footer>
+        Galaxy Password Generator<br>
+        Generated locally in your browser.
+        Your custom information is not sent to a server.
+    </footer>
+
+</div>
+
+<script>
+
+// SPECIAL CHARACTERS
+
+const specialCharacters = [
+    "!", "@", "#", "$", "%", "^",
+    "&", "*", "(", ")", "-", "_",
+    "=", "+", "[", "]", "{", "}",
+    ";", ":", "'", '"', ",", ".",
+    "<", ">", "/", "?", "\\", "|",
+    "~", "`"
+];
+
+let selectedSpecials = new Set(specialCharacters);
+
+const specialContainer =
+    document.getElementById("specialButtons");
+
+// CREATE SPECIAL CHARACTER BUTTONS
+
+specialCharacters.forEach(char => {
+
+    const button = document.createElement("button");
+
+    button.className = "char-btn selected";
+    button.textContent = char;
+    button.type = "button";
+
+    button.onclick = () => {
+
+        if (selectedSpecials.has(char)) {
+
+            selectedSpecials.delete(char);
+            button.classList.remove("selected");
+
+        } else {
+
+            selectedSpecials.add(char);
+            button.classList.add("selected");
+
+        }
+
+    };
+
+    specialContainer.appendChild(button);
+
+});
+
+// SELECT ALL SPECIAL CHARACTERS
+
+function selectAll() {
+
+    selectedSpecials = new Set(specialCharacters);
+
+    updateSpecialButtons();
+
+}
+
+// DESELECT ALL SPECIAL CHARACTERS
+
+function deselectAll() {
+
+    selectedSpecials.clear();
+
+    updateSpecialButtons();
+
+}
+
+// UPDATE BUTTON COLORS
+
+function updateSpecialButtons() {
+
+    document.querySelectorAll(".char-btn").forEach(button => {
+
+        button.classList.toggle(
+            "selected",
+            selectedSpecials.has(button.textContent)
+        );
+
+    });
+
+}
+
+// SECURE RANDOM NUMBER GENERATOR
+
+function secureRandom(max) {
+
+    if (!Number.isSafeInteger(max) || max < 1 || max > 0x100000000) {
+        throw new Error("Invalid random selection range.");
+    }
+
+    const range = 0x100000000;
+    const limit = Math.floor(range / max) * max;
+
+    const array = new Uint32Array(1);
+
+    do {
+
+        crypto.getRandomValues(array);
+
+    } while (array[0] >= limit);
+
+    return array[0] % max;
+
+}
+
+// GENERATE PERSONALIZED PASSWORD
+
+function generateOnePassword(length, groups, personalInfo = "") {
+
+    let password = [];
+
+    // Add at least one character from each category
+
+    groups.forEach(group => {
+
+        password.push(
+            group[secureRandom(group.length)]
+        );
+
+    });
+
+    const allCharacters = groups.join("");
+
+    // Use personalized information as optional inspiration
+
+    if (personalInfo) {
+
+        const availableInfo = Array.from(personalInfo).filter(char =>
+            allCharacters.includes(char)
+        );
+
+        availableInfo.forEach(char => {
+
+            if (
+                password.length < length &&
+                secureRandom(2) === 0
+            ) {
+
+                password.push(char);
+
+            }
+
+        });
+
+    }
+
+    // Fill remaining positions with random characters
+
+    while (password.length < length) {
+
+        password.push(
+            allCharacters[secureRandom(allCharacters.length)]
+        );
+
+    }
+
+    // Shuffle password
+
+    for (let i = password.length - 1; i > 0; i--) {
+
+        const j = secureRandom(i + 1);
+
+        [password[i], password[j]] =
+        [password[j], password[i]];
+
+    }
+
+    return password.join("");
+
+}
+
+// PASSWORD STRENGTH
+
+function getStrength(password) {
+
+    let score = 0;
+
+    if (password.length >= 12) score++;
+    if (password.length >= 16) score++;
+    if (/[A-Z]/.test(password)) score++;
+    if (/[a-z]/.test(password)) score++;
+    if (/[0-9]/.test(password)) score++;
+    if (/[^A-Za-z0-9]/.test(password)) score++;
+
+    if (score <= 2) return "Weak";
+    if (score <= 4) return "Medium";
+
+    return "Strong";
+
+}
+
+// COPY PASSWORD
+
+async function copyPassword(password, button) {
+
+    try {
+
+        await navigator.clipboard.writeText(password);
+
+        button.textContent = "✓ Copied!";
+
+    } catch {
+
+        button.textContent = "Copy unavailable";
+
+    }
+
+}
+
+// MAIN GENERATOR
+
+function generatePasswords() {
+
+    const length =
+        Number(document.getElementById("length").value);
+
+    const count =
+        Number(document.getElementById("count").value);
+
+    const message =
+        document.getElementById("message");
+
+    const results =
+        document.getElementById("results");
+
+    message.textContent = "";
+    results.replaceChildren();
+
+    // VALIDATE LENGTH
+
+    if (
+        !Number.isInteger(length) ||
+        length < 1 ||
+        length > 256
+    ) {
+
+        message.textContent =
+            "Password length must be between 1 and 256.";
+
+        return;
+
+    }
+
+    // VALIDATE COUNT
+
+    if (
+        !Number.isInteger(count) ||
+        count < 1 ||
+        count > 20
+    ) {
+
+        message.textContent =
+            "Generate between 1 and 20 passwords.";
+
+        return;
+
+    }
+
+    const groups = [];
+
+    // UPPERCASE
+
+    if (document.getElementById("uppercase").checked) {
+
+        groups.push("ABCDEFGHIJKLMNOPQRSTUVWXYZ");
+
+    }
+
+    // LOWERCASE
+
+    if (document.getElementById("lowercase").checked) {
+
+        groups.push("abcdefghijklmnopqrstuvwxyz");
+
+    }
+
+    // NUMBERS
+
+    if (document.getElementById("numbers").checked) {
+
+        groups.push("0123456789");
+
+    }
+
+    // SPECIAL CHARACTERS
+
+    if (document.getElementById("special").checked) {
+
+        if (selectedSpecials.size === 0) {
+
+            message.textContent =
+                "Please select at least one special character.";
+
+            return;
+
+        }
+
+        groups.push(Array.from(selectedSpecials).join(""));
+
+    }
+
+    // CHECK SELECTED SPECIFICATIONS
+
+    if (groups.length === 0) {
+
+        message.textContent =
+            "Please select at least one password specification.";
+
+        return;
+
+    }
+
+    // EXCLUDE SIMILAR CHARACTERS
+
+    const exclude =
+        document.getElementById("exclude").checked;
+
+    const filteredGroups = groups.map(group => {
+
+        return exclude
+            ? group.replace(/[O0l1]/g, "")
+            : group;
+
+    });
+
+    if (filteredGroups.some(group => group.length === 0)) {
+
+        message.textContent =
+            "One category has no available characters after exclusion.";
+
+        return;
+
+    }
+
+    // CHECK MINIMUM LENGTH
+
+    if (length < filteredGroups.length) {
+
+        message.textContent =
+            "Password length must be at least " +
+            filteredGroups.length +
+            " to include all selected categories.";
+
+        return;
+
+    }
+
+    // PERSONALIZED INFORMATION
+
+    const usePersonal =
+        document.getElementById("usePersonal").checked;
+
+    const personalInfo = usePersonal
+        ? document.getElementById("personalInfo").value.trim()
+        : "";
+
+    // CHECK CRYPTO API
+
+    if (!window.crypto || !window.crypto.getRandomValues) {
+
+        message.textContent =
+            "Secure password generation is not supported by this browser.";
+
+        return;
+
+    }
+
+    try {
+
+        // GENERATE PASSWORDS
+
+        for (let i = 0; i < count; i++) {
+
+            const password = generateOnePassword(
+                length,
+                filteredGroups,
+                personalInfo
+            );
+
+            const strength = getStrength(password);
+
+            // CREATE RESULT CONTAINER
+
+            const output = document.createElement("div");
+
+            output.className = "output";
+
+            const title = document.createElement("div");
+
+            title.className = "output-title";
+
+            title.textContent = "Password " + (i + 1);
+
+            const passwordText = document.createElement("div");
+
+            passwordText.className = "password";
+
+            passwordText.textContent = password;
+
+            const strengthText = document.createElement("div");
+
+            strengthText.className = "strength";
+
+            strengthText.textContent = "Strength: " + strength;
+
+            const copyButton = document.createElement("button");
+
+            copyButton.className = "copy-btn";
+
+            copyButton.textContent = "📋 Copy Password";
+
+            copyButton.onclick = () => {
+
+                copyPassword(password, copyButton);
+
+            };
+
+            output.appendChild(title);
+            output.appendChild(passwordText);
+            output.appendChild(strengthText);
+            output.appendChild(copyButton);
+
+            results.appendChild(output);
+
+        }
+
+    } catch (error) {
+
+        message.textContent =
+            "Something went wrong. Please try again.";
+
+        console.error(error);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
