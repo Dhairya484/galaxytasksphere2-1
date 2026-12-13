@@ -1,53 +1,105 @@
-<!DOCTYPE html>
-<html lang="en">
+let qrGenerator = null;
+let currentTitle = "";
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QR Code Generator</title>
+function generateQR() {
 
-    <link rel="stylesheet" href="qr.css">
-</head>
+    const text = document.getElementById("qrText").value.trim();
 
-<body>
+    currentTitle = document.getElementById("qrTitle").value.trim();
 
-    <div class="container">
+    if (!text) {
+        alert("Please enter text or URL!");
+        return;
+    }
 
-        <h1>QR Code Generator</h1>
+    if (typeof QRCode === "undefined") {
+        alert("QR library failed to load. Please check your internet connection and reload the page.");
+        return;
+    }
 
-        <!-- QR Code Title -->
-        <input
-            type="text"
-            id="qrTitle"
-            placeholder="Enter QR Code Title"
-        >
+    const qrDiv = document.getElementById("qrcode");
+    const titleDisplay = document.getElementById("qrTitleDisplay");
 
-        <!-- QR Code Details -->
-        <input
-            type="text"
-            id="qrText"
-            placeholder="Enter text or URL"
-        >
+    qrDiv.innerHTML = "";
+    qrDiv.style.display = "block";
 
-        <!-- Buttons -->
-        <div class="buttons">
-            <button onclick="generateQR()">Generate QR</button>
-            <button onclick="downloadQR()">Download QR</button>
-        </div>
+    titleDisplay.textContent = currentTitle;
 
-        <!-- QR Code -->
-        <div id="qrcode"></div>
+    // Generate QR code
+    try {
+        qrGenerator = new QRCode(qrDiv, {
+            text: text,
+            width: 250,
+            height: 250,
+            colorDark: "#000000",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
+        });
+    } catch (error) {
+        console.error(error);
+        alert("Unable to generate QR code!");
+        qrGenerator = null;
+    }
+}
 
-        <!-- Title Display -->
-        <div id="qrTitleDisplay"></div>
 
-    </div>
+function downloadQR() {
 
-    <!-- QRCode Library -->
-    <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+    if (!qrGenerator) {
+        alert("Please generate a QR code first!");
+        return;
+    }
 
-    <!-- JavaScript -->
-    <script src="qr.js"></script>
+    const qrDiv = document.getElementById("qrcode");
 
-</body>
-</html>
+    const qrImage = qrDiv.querySelector("img");
+    const qrCanvas = qrDiv.querySelector("canvas");
+
+    const padding = 20;
+    const titleHeight = currentTitle ? 45 : 10;
+
+    const downloadCanvas = document.createElement("canvas");
+
+    downloadCanvas.width = 250 + padding * 2;
+    downloadCanvas.height = 250 + padding * 2 + titleHeight;
+
+    const ctx = downloadCanvas.getContext("2d");
+
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, downloadCanvas.width, downloadCanvas.height);
+
+    function finishDownload(source) {
+
+        ctx.drawImage(source, padding, padding, 250, 250);
+
+        if (currentTitle) {
+            ctx.fillStyle = "#222222";
+            ctx.font = "bold 18px Arial";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+
+            ctx.fillText(
+                currentTitle,
+                downloadCanvas.width / 2,
+                250 + padding + 22
+            );
+        }
+
+        const link = document.createElement("a");
+        link.download = "qr.png";
+        link.href = downloadCanvas.toDataURL("image/png");
+        link.click();
+    }
+
+    if (qrCanvas) {
+        finishDownload(qrCanvas);
+    } else if (qrImage && qrImage.complete) {
+        finishDownload(qrImage);
+    } else if (qrImage) {
+        qrImage.onload = function () {
+            finishDownload(qrImage);
+        };
+    } else {
+        alert("QR code is not ready. Please generate it again.");
+    }
+}
