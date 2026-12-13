@@ -1,24 +1,29 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>QR Code Generator</title>
-  <link rel="stylesheet" href="qr.css">
-</head>
-<body>
-  <div class="container">
-    <h1>QR Code Generator</h1>
 
-    <input type="text" id="qrText" placeholder="Enter text or URL">
-    <button onclick="generateQR()">Generate QR</button>
-    <button onclick="downloadQR()">Download QR</button>
 
-    <div id="qrcode"></div>
-  </div>
+\<!DOCTYPE html>
 
-  <!-- QRCode library -->
-  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
-  <script src="qr.js"></script>
-</body>
-</html>
+\<html lang="en"> \<head>   \<meta charset="UTF-8">   \<meta name="viewport" content="width=device-width, initial-scale=1.0">   \<title>QR Code Generator\</title>   \<link rel="stylesheet" href="qr.css"> \</head> \<body>   \<div class="container">     \<h1>QR Code Generator\</h1>
+
+```
+<!-- QR Code Title -->
+<input type="text" id="qrTitle" placeholder="Enter QR Code Title">
+
+<!-- QR Code Details -->
+<input type="text" id="qrText" placeholder="Enter text or URL">
+
+<button onclick="generateQR()">Generate QR</button>
+<button onclick="downloadQR()">Download QR</button>
+
+<div id="qrcode"></div>
+```
+
+&#x20; \</div>
+
+&#x20; \<!-- QRCode library -->
+
+&#x20; \<script src="[https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js](https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js)">\</script>
+
+&#x20; \<script src="qr.js">\</script>
+
+\</body>
+\</html>
