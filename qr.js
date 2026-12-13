@@ -56,7 +56,8 @@ function downloadQR() {
     const qrCanvas = qrDiv.querySelector("canvas");
 
     const padding = 20;
-    const titleHeight = currentTitle ? 45 : 10;
+    const titleFontSize = 28;
+    const titleHeight = currentTitle ? 65 : 10;
 
     const downloadCanvas = document.createElement("canvas");
 
@@ -65,26 +66,31 @@ function downloadQR() {
 
     const ctx = downloadCanvas.getContext("2d");
 
+    // White background
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, downloadCanvas.width, downloadCanvas.height);
 
     function finishDownload(source) {
 
+        // Draw QR code
         ctx.drawImage(source, padding, padding, 250, 250);
 
+        // Draw larger title below QR
         if (currentTitle) {
+
             ctx.fillStyle = "#222222";
-            ctx.font = "bold 18px Arial";
+            ctx.font = `bold ${titleFontSize}px Arial`;
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
 
             ctx.fillText(
                 currentTitle,
                 downloadCanvas.width / 2,
-                250 + padding + 22
+                250 + padding + 32
             );
         }
 
+        // Download PNG
         const link = document.createElement("a");
         link.download = "qr.png";
         link.href = downloadCanvas.toDataURL("image/png");
@@ -93,13 +99,16 @@ function downloadQR() {
 
     if (qrCanvas) {
         finishDownload(qrCanvas);
-    } else if (qrImage && qrImage.complete) {
+    } 
+    else if (qrImage && qrImage.complete) {
         finishDownload(qrImage);
-    } else if (qrImage) {
+    } 
+    else if (qrImage) {
         qrImage.onload = function () {
             finishDownload(qrImage);
         };
-    } else {
+    } 
+    else {
         alert("QR code is not ready. Please generate it again.");
     }
 }
