@@ -1,31 +1,53 @@
-let qrCanvas;
+<!DOCTYPE html>
+<html lang="en">
 
-function generateQR() {
-    const text = document.getElementById('qrText').value.trim();
-    if (!text) return alert("Please enter text or URL!");
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Generator</title>
 
-    const qrDiv = document.getElementById('qrcode');
-    qrDiv.innerHTML = ""; // clear previous QR
+    <link rel="stylesheet" href="qr.css">
+</head>
 
-    // Create a canvas
-    qrCanvas = document.createElement('canvas');
+<body>
 
-    // Generate QR code on canvas
-    QRCode.toCanvas(qrCanvas, text, { 
-        errorCorrectionLevel: 'H', 
-        color: { dark: '#000000', light: '#ffffff' } 
-    }, function (error) {
-        if (error) console.error(error);
-        qrDiv.appendChild(qrCanvas);
-    });
-}
+    <div class="container">
 
-function downloadQR() {
-    if (!qrCanvas) return alert("Generate QR first!");
+        <h1>QR Code Generator</h1>
 
-    // Convert canvas to PNG and download
-    const link = document.createElement('a');
-    link.download = 'qr.png';
-    link.href = qrCanvas.toDataURL('image/png');
-    link.click();
-}
+        <!-- QR Code Title -->
+        <input
+            type="text"
+            id="qrTitle"
+            placeholder="Enter QR Code Title"
+        >
+
+        <!-- QR Code Details -->
+        <input
+            type="text"
+            id="qrText"
+            placeholder="Enter text or URL"
+        >
+
+        <!-- Buttons -->
+        <div class="buttons">
+            <button onclick="generateQR()">Generate QR</button>
+            <button onclick="downloadQR()">Download QR</button>
+        </div>
+
+        <!-- QR Code -->
+        <div id="qrcode"></div>
+
+        <!-- Title Display -->
+        <div id="qrTitleDisplay"></div>
+
+    </div>
+
+    <!-- QRCode Library -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+
+    <!-- JavaScript -->
+    <script src="qr.js"></script>
+
+</body>
+</html>
